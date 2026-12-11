@@ -2,7 +2,7 @@
   "name": "medipoll-live",
   "version": "1.0.0",
   "private": true,
-  "description": "Single-tenant real-time medical conference polling app (Mentimeter-style)",
+  "description": "Single-tenant real-time medical conference polling web application",
   "type": "module",
   "engines": {
     "node": ">=22.0.0"

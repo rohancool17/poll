@@ -52,7 +52,7 @@ export default function HomePage() {
           </h1>
 
           <p className="text-slate-300 text-lg max-w-2xl leading-relaxed">
-            Run interactive Mentimeter-style polls at CME meetings, medical symposiums, and advisory boards across India. Doctors scan a QR code, enter their Name &amp; Mobile Number, and vote live on the big screen.
+            Run interactive real-time polls at CME meetings, medical symposiums, and advisory boards across India. Doctors scan a QR code, enter their Name &amp; Mobile Number, and vote live on the big screen.
           </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">

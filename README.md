@@ -1,6 +1,6 @@
 # MediPoll Live — Single-Tenant Medical Conference Polling App
 
-A Mentimeter-style real-time audience polling web app designed for medical meetings, CME sessions, and doctor symposiums across India.
+A real-time audience polling web app designed for medical meetings, CME sessions, and doctor symposiums across India.
 
 ## Features
 - **Single-Tenant Architecture**: Simple single-organization setup with PIN-protected Admin backend (`ADMIN_PIN` in `.env`).
