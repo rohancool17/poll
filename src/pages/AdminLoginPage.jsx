@@ -60,7 +60,7 @@ export default function AdminLoginPage() {
                   type="password"
                   value={pin}
                   onChange={(e) => setPin(e.target.value)}
-                  placeholder="Enter admin PIN (default: admin123)"
+                  placeholder="Enter admin PIN"
                   className="w-full pl-10 pr-4 py-3 rounded-xl bg-slate-950 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-transparent"
                   autoFocus
                   required
@@ -83,10 +83,6 @@ export default function AdminLoginPage() {
               {loading ? 'Signing in...' : 'Unlock Admin Backend'}
             </button>
           </form>
-
-          <p className="mt-5 text-xs text-slate-500 text-center">
-            Configure <code className="text-slate-400">ADMIN_PIN</code> in <code className="text-slate-400">.env</code> before deploying.
-          </p>
         </div>
       </div>
     </div>
