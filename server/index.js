@@ -46,9 +46,33 @@ const isDirectRun = process.argv[1] && path.resolve(process.argv[1]) === path.re
 
 if (isDirectRun) {
   const port = Number(process.env.PORT || 3001);
-  const { server } = createApp();
-  server.listen(port, () => {
-    console.log(`MediPoll Live server listening on http://localhost:${port}`);
-    console.log(`Default Admin PIN: ${process.env.ADMIN_PIN || 'admin123'}`);
+  const { server, io, db } = createApp();
+  server.listen(port, '0.0.0.0', () => {
+    console.log(`MediPoll Live server listening on http://0.0.0.0:${port}`);
   });
+
+  const shutdown = (signal) => {
+    console.log(`Received ${signal}, shutting down gracefully...`);
+    io.close(() => {
+      server.close(() => {
+        try {
+          db.close();
+        } catch {
+          // ignore
+        }
+        process.exit(0);
+      });
+    });
+    setTimeout(() => {
+      try {
+        db.close();
+      } catch {
+        // ignore
+      }
+      process.exit(0);
+    }, 4000).unref();
+  };
+
+  process.on('SIGTERM', () => shutdown('SIGTERM'));
+  process.on('SIGINT', () => shutdown('SIGINT'));
 }
